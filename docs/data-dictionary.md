@@ -125,3 +125,57 @@ The following tables will be designed in subsequent stages:
 ## 10. Project Status
 
 Initial database design in progress.
+## 11. Sales Orders Table
+
+| Column | Data Type | Key | Description |
+|---|---|---|---|
+| sales_order_id | INT | PK | Unique sales order identifier |
+| order_number | VARCHAR(30) | UNIQUE | Sales order reference |
+| sale_datetime | DATETIME | — | Date and time of sale |
+| status | VARCHAR(20) | — | Order status |
+| subtotal | DECIMAL(12,2) | — | Amount before discount and tax |
+| discount_amount | DECIMAL(12,2) | — | Discount applied |
+| tax_amount | DECIMAL(12,2) | — | Applicable tax |
+| total_amount | DECIMAL(12,2) | — | Final order amount |
+| notes | TEXT | — | Additional information |
+| created_at | DATETIME | — | Record creation date |
+| updated_at | DATETIME | — | Last update |
+
+### Sales Order Status Values
+
+- draft
+- completed
+- cancelled
+
+## 12. Sales Order Items Table
+
+| Column | Data Type | Key | Description |
+|---|---|---|---|
+| sales_order_item_id | INT | PK | Unique sales item identifier |
+| sales_order_id | INT | FK | References sales_orders |
+| product_id | INT | FK | References products |
+| quantity | DECIMAL(12,3) | — | Quantity sold |
+| unit_price | DECIMAL(12,2) | — | Selling price at the time of sale |
+
+## Additional Relationships
+
+- Sales Orders (1) → Sales Order Items (Many)
+- Products (1) → Sales Order Items (Many)
+
+### Foreign Key Connections
+
+- Sales_Order_Items.sales_order_id references Sales_Orders.sales_order_id.
+- Sales_Order_Items.product_id references Products.product_id.
+
+## Additional Business Rules
+
+- Every sales order must have a unique order number.
+- A sales order can contain multiple products.
+- Every sales item must reference an existing product.
+- Quantity sold must be greater than zero.
+- Sales cannot exceed available inventory.
+- Stock decreases only when an order is completed.
+- Cancelled draft orders do not affect inventory.
+- Completed order totals must be validated against the sales order items.
+- Selling prices must be preserved at the time of sale.
+
