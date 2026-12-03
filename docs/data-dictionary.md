@@ -188,9 +188,6 @@
 | description | VARCHAR(255) | NULL | Role description |
 | created_at | DATETIME | NOT NULL | Record creation date |
 
-**Initial Roles:**
-- Admin
-- Staff
 
 ---
 
