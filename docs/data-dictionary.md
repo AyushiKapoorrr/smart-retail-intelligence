@@ -268,3 +268,4 @@ Audit fields identify the users responsible for important operations.
 | created_at | Records when a record was created |
 | updated_at | Records when a record was last updated |
 | last_login_at | Records the user's last login date and time |
+
